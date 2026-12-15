@@ -40,3 +40,16 @@ jobs:
           name: ssmcp-wasm
           path: .wrangler/receiver/ssmcpd.wasm
           if-no-files-found: error
+
+      - name: Deploy to Cloudflare
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GITHUB_CLIENT_ID: ${{ secrets.SSMCP_GITHUB_CLIENT_ID }}
+          GITHUB_OWNER_ID: ${{ secrets.SSMCP_GITHUB_OWNER_ID }}
+          SSMCP_MCP_TOKEN: ${{ secrets.SSMCP_MCP_TOKEN }}
+          SSMCP_SIGNING_KEY: ${{ secrets.SSMCP_SIGNING_KEY }}
+        run: |
+          node -e 'const fs=require("fs"); fs.writeFileSync(process.env.RUNNER_TEMP+"/ssmcp-secrets.json",JSON.stringify(Object.fromEntries(["GITHUB_CLIENT_ID","GITHUB_OWNER_ID","SSMCP_MCP_TOKEN","SSMCP_SIGNING_KEY"].map(k=>[k,process.env[k]]))),{mode:0o600})'
+          npx wrangler deploy --secrets-file "$RUNNER_TEMP/ssmcp-secrets.json"
