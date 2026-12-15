@@ -4,9 +4,8 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
-  "routes": [{ "pattern": "ssmcp.lightjunction.net.eu.org", "custom_domain": true }],
   "vars": {
     "SSMCP_USER": "owner",
     "SSMCP_TRANSFER": {
